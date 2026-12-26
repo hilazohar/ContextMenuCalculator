@@ -124,3 +124,52 @@ public class MainActivity extends AppCompatActivity implements View.OnCreateCont
 
         return super.onContextItemSelected(item);
     }
+    /**
+     * Manually checks if a given string is a valid decimal number.
+     * Rejects empty strings, invalid characters, leading or trailing dots,
+     * and leading zeros (while allowing "0" and "0.x").
+     *
+     * @param s The string to validate.
+     * @return true if the string represents a valid number, false otherwise.
+     */
+    private boolean isValidNumber(String s) {
+        if (s.isEmpty()) {
+            return false;
+        }
+
+        int start = 0;
+        if (s.charAt(0) == '-') {
+            if (s.length() == 1) {
+                return false;
+            }
+            start = 1;
+        }
+
+        if (s.charAt(start) == '.' || s.charAt(s.length() - 1) == '.') {
+            return false;
+        }
+
+        if (s.charAt(start) == '0' && s.length() > start + 1 && s.charAt(start + 1) != '.') {
+            return false;
+        }
+
+        boolean hasDot = false;
+        boolean hasDigit = false;
+
+        for (int i = start; i < s.length(); i++) {
+            char c = s.charAt(i);
+            if (c == '.') {
+                if (hasDot) {
+                    return false;
+                }
+                hasDot = true;
+            } else if (c >= '0' && c <= '9') {
+                hasDigit = true;
+            } else {
+                return false;
+            }
+        }
+
+        return hasDigit;
+    }
+}
